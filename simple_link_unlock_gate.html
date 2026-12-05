@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlock Download — FPSLayer-1.6.2-audio.apk</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-slate-100 font-sans antialiased flex items-center justify-center p-4">
+
+  <!-- Centered Minimalist Card -->
+  <main class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl backdrop-blur-sm">
+
+    <!-- Top Badge Row: File Tag & Local Visit Counter -->
+    <div class="flex items-center justify-between gap-2 mb-5">
+      <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 bg-slate-800/80 border border-slate-700/70 rounded-full px-3 py-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        FPSLayer-1.6.2-audio.apk
+      </span>
+
+      <span
+        id="visit-badge"
+        class="text-xs font-medium text-slate-300 bg-slate-800/80 border border-slate-700/70 rounded-full px-3 py-1"
+      >
+        Visits: 0
+      </span>
+    </div>
+
+    <!-- Title & Subtitle -->
+    <header class="mb-6">
+      <h1 class="text-2xl font-bold tracking-tight text-white">Unlock Download</h1>
+      <p class="text-sm text-slate-400 mt-1">Complete both steps to access your file.</p>
+    </header>
+
+    <!-- Overall Progress Bar (0/2 -> 1/2 -> 2/2) -->
+    <section aria-label="Task Progress" class="mb-5">
+      <div class="flex items-center justify-between text-xs font-medium mb-2">
+        <span class="text-slate-400">Progress</span>
+        <span id="progress-label" class="text-slate-200">0/2 Completed</span>
+      </div>
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div
+          id="progress-fill"
+          class="h-full w-0 bg-emerald-500 rounded-full transition-all duration-500 ease-out"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Interactive Tasks List -->
+    <section aria-label="Unlock Tasks" class="space-y-3 mb-6">
+
+      <!-- Task 1: Telegram -->
+      <div
+        id="task-1-row"
+        class="relative overflow-hidden bg-slate-800/50 border border-slate-800 rounded-2xl p-4 transition-colors duration-300"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Telegram Icon -->
+            <div
+              id="task-1-icon"
+              class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 transition-colors duration-300"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9.993 15.674l-.397 5.588c.568 0 .814-.244 1.11-.537l2.665-2.547 5.523 4.045c1.013.564 1.732.267 2.003-.933l3.63-17.007.001-.001c.322-1.502-.547-2.089-1.542-1.719L1.65 9.188c-1.456.566-1.434 1.381-.247 1.747l5.453 1.702L19.52 4.66c.596-.395 1.138-.176.692.219L9.993 15.674z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-semibold text-white truncate">Join Telegram Group</h2>
+              <p class="text-xs text-slate-400 truncate">@heloimal</p>
+            </div>
+          </div>
+
+          <!-- Task 1 Action Button / Completed Badge -->
+          <button
+            id="task-1-btn"
+            type="button"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-all duration-200 cursor-pointer"
+          >
+            <span>Join</span>
+          </button>
+        </div>
+
+        <!-- Subtle 6-second countdown progress bar -->
+        <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-3 hidden" id="task-1-timer-track">
+          <div id="task-1-timer-bar" class="h-full w-0 bg-sky-400 transition-all duration-1000 linear"></div>
+        </div>
+      </div>
+
+      <!-- Task 2: YouTube -->
+      <div
+        id="task-2-row"
+        class="relative overflow-hidden bg-slate-800/50 border border-slate-800 rounded-2xl p-4 transition-colors duration-300"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- YouTube Icon -->
+            <div
+              id="task-2-icon"
+              class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0 transition-colors duration-300"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-semibold text-white truncate">Subscribe on YouTube</h2>
+              <p class="text-xs text-slate-400 truncate">@fazkxd</p>
+            </div>
+          </div>
+
+          <!-- Task 2 Action Button / Completed Badge -->
+          <button
+            id="task-2-btn"
+            type="button"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-rose-500 hover:bg-rose-400 text-white transition-all duration-200 cursor-pointer"
+          >
+            <span>Subscribe</span>
+          </button>
+        </div>
+
+        <!-- Subtle 6-second countdown progress bar -->
+        <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-3 hidden" id="task-2-timer-track">
+          <div id="task-2-timer-bar" class="h-full w-0 bg-rose-400 transition-all duration-1000 linear"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Download Section (Locked -> Unlocked) -->
+    <section aria-live="polite" class="pt-4 border-t border-slate-800/80">
+      <!-- Locked Button State -->
+      <button
+        id="locked-btn"
+        type="button"
+        disabled
+        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold bg-slate-800 text-slate-400 border border-slate-700/70 cursor-not-allowed select-none"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span id="locked-btn-label">Locked (0/2 Completed)</span>
+      </button>
+
+      <!-- Unlocked Action Row (Hidden until both tasks complete) -->
+      <div id="unlocked-actions" class="hidden items-center gap-2.5">
+        <a
+          id="download-link"
+          href="https://www.mediafire.com/file/b1r6ll6fbfc66kw/FPSLayer-1.6.2-audio.apk/file"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-emerald-500/20 transition-all duration-200"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download File</span>
+        </a>
+
+        <!-- Small Copy Link Button -->
+        <button
+          id="copy-btn"
+          type="button"
+          title="Copy download link"
+          aria-label="Copy download link"
+          class="inline-flex items-center justify-center gap-1.5 px-3.5 py-3.5 rounded-2xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all duration-200 cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="copy-feedback" class="hidden text-emerald-400">Copied!</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Target URLs & Verification Wait Duration (6 seconds)
+      const CONFIG = {
+        WAIT_SECONDS: 6,
+        VISIT_STORAGE_KEY: 'simple_unlock_gate_visits_v1',
+        TASK1_URL: 'https://t.me/heloimal',
+        TASK2_URL: 'https://youtube.com/@fazkxd?si=wFJKK-kco4DM55MO',
+        DOWNLOAD_URL: 'https://www.mediafire.com/file/b1r6ll6fbfc66kw/FPSLayer-1.6.2-audio.apk/file',
+      };
+
+      // Task state tracking
+      const state = {
+        task1: 'idle', // 'idle' | 'verifying' | 'done'
+        task2: 'idle', // 'idle' | 'verifying' | 'done'
+      };
+
+      // DOM elements
+      const els = {
+        visitBadge: document.getElementById('visit-badge'),
+        progressLabel: document.getElementById('progress-label'),
+        progressFill: document.getElementById('progress-fill'),
+        lockedBtn: document.getElementById('locked-btn'),
+        lockedBtnLabel: document.getElementById('locked-btn-label'),
+        unlockedActions: document.getElementById('unlocked-actions'),
+        copyBtn: document.getElementById('copy-btn'),
+        copyFeedback: document.getElementById('copy-feedback'),
+
+        tasks: {
+          1: {
+            row: document.getElementById('task-1-row'),
+            icon: document.getElementById('task-1-icon'),
+            btn: document.getElementById('task-1-btn'),
+            timerTrack: document.getElementById('task-1-timer-track'),
+            timerBar: document.getElementById('task-1-timer-bar'),
+            url: CONFIG.TASK1_URL,
+          },
+          2: {
+            row: document.getElementById('task-2-row'),
+            icon: document.getElementById('task-2-icon'),
+            btn: document.getElementById('task-2-btn'),
+            timerTrack: document.getElementById('task-2-timer-track'),
+            timerBar: document.getElementById('task-2-timer-bar'),
+            url: CONFIG.TASK2_URL,
+          },
+        },
+      };
+
+      // Increment and render local visit counter
+      function initVisitCounter() {
+        try {
+          const prev = parseInt(localStorage.getItem(CONFIG.VISIT_STORAGE_KEY) || '0', 10);
+          const next = (Number.isFinite(prev) && prev >= 0 ? prev : 0) + 1;
+          localStorage.setItem(CONFIG.VISIT_STORAGE_KEY, String(next));
+          els.visitBadge.textContent = `Visits: ${next}`;
+        } catch (e) {
+          els.visitBadge.textContent = 'Visits: 1';
+        }
+      }
+
+      // Update overall progress bar and locked/unlocked download section
+      function updateOverallProgress() {
+        const completedCount =
+          (state.task1 === 'done' ? 1 : 0) + (state.task2 === 'done' ? 1 : 0);
+
+        els.progressLabel.textContent = `${completedCount}/2 Completed`;
+        els.progressFill.style.width = `${(completedCount / 2) * 100}%`;
+
+        if (completedCount === 2) {
+          els.lockedBtn.classList.add('hidden');
+          els.unlockedActions.classList.remove('hidden');
+          els.unlockedActions.classList.add('flex');
+        } else {
+          els.lockedBtnLabel.textContent = `Locked (${completedCount}/2 Completed)`;
+        }
+      }
+
+      // Start 6-second verification timer for a clicked task
+      function startTaskVerification(taskId) {
+        const key = `task${taskId}`;
+        if (state[key] !== 'idle') return;
+
+        const taskUI = els.tasks[taskId];
+
+        // Open task URL in a new tab
+        try {
+          const win = window.open(taskUI.url, '_blank', 'noopener,noreferrer');
+          if (win) win.opener = null;
+        } catch (err) {
+          console.warn('Unable to open new tab:', err);
+        }
+
+        // Transition button to verifying state with spinner + 6s countdown
+        state[key] = 'verifying';
+        let remaining = CONFIG.WAIT_SECONDS;
+
+        taskUI.btn.disabled = true;
+        taskUI.btn.className =
+          'shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-amber-300 border border-amber-400/30 cursor-wait transition-all duration-200';
+
+        const renderCountdown = (sec) => {
+          taskUI.btn.innerHTML = `
+            <svg class="w-3.5 h-3.5 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span>Verifying... ${sec}s</span>
+          `;
+        };
+
+        renderCountdown(remaining);
+
+        // Animate subtle countdown bar
+        taskUI.timerTrack.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          taskUI.timerBar.style.width = `${(1 / CONFIG.WAIT_SECONDS) * 100}%`;
+        });
+
+        const intervalId = setInterval(() => {
+          remaining -= 1;
+
+          if (remaining > 0) {
+            renderCountdown(remaining);
+            const elapsed = CONFIG.WAIT_SECONDS - remaining + 1;
+            taskUI.timerBar.style.width = `${Math.min(100, (elapsed / CONFIG.WAIT_SECONDS) * 100)}%`;
+          } else {
+            clearInterval(intervalId);
+            completeTask(taskId);
+          }
+        }, 1000);
+      }
+
+      // Mark task as completed with green checkmark badge
+      function completeTask(taskId) {
+        const key = `task${taskId}`;
+        state[key] = 'done';
+
+        const taskUI = els.tasks[taskId];
+        taskUI.timerTrack.classList.add('hidden');
+        taskUI.row.classList.remove('border-slate-800');
+        taskUI.row.classList.add('border-emerald-500/40');
+
+        taskUI.icon.className =
+          'w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 transition-colors duration-300';
+
+        taskUI.btn.disabled = true;
+        taskUI.btn.className =
+          'shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 cursor-default';
+        taskUI.btn.innerHTML = `
+          <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Completed</span>
+        `;
+
+        updateOverallProgress();
+      }
+
+      // Copy download link with "Copied!" feedback
+      function handleCopyLink() {
+        try {
+          const temp = document.createElement('input');
+          temp.value = CONFIG.DOWNLOAD_URL;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+
+          els.copyFeedback.classList.remove('hidden');
+          setTimeout(() => {
+            els.copyFeedback.classList.add('hidden');
+          }, 2000);
+        } catch (err) {
+          console.warn('Copy failed:', err);
+        }
+      }
+
+      // Initialize app
+      initVisitCounter();
+      els.tasks[1].btn.addEventListener('click', () => startTaskVerification(1));
+      els.tasks[2].btn.addEventListener('click', () => startTaskVerification(2));
+      els.copyBtn.addEventListener('click', handleCopyLink);
+    })();
+  </script>
+</body>
+</html>
